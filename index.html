@@ -1,33 +1,56 @@
 <!DOCTYPE html>
 <html lang="id">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Data Dukung Sitodak</title>
-    <style>
-        html, body {
-            margin: 0;
-            padding: 0;
-            width: 100%;
-            height: 100%;
-            overflow: hidden;
-            background-color: #ffffff;
-        }
-        /* Teknik manipulasi dimensi untuk memotong spanduk Google */
-        iframe {
-            width: 100%;
-            /* Melebihkan tinggi bingkai untuk mendorong spanduk ke luar batas layar aktif */
-            height: calc(100%); 
-            /* Menarik spanduk ke atas zona buta layar */
-            margin-top: 5px;         
-            border: none;
-        }
-    </style>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <title>Inovasi Sitodak</title>
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    html, body {
+      width: 100%;
+      height: 100dvh;
+      overflow: hidden; /* Wajib: memotong bagian spanduk yang didorong ke atas */
+      background-color: #1976d2; /* Warna cadangan agar tidak kedip putih saat loading */
+    }
+
+    .pembungkus-gas {
+      position: relative;
+      width: 100%;
+      height: 100dvh;
+      overflow: hidden;
+    }
+
+    .iframe-gas {
+      position: absolute;
+      left: 0;
+      top: -28px; /* Mendorong spanduk Google keluar dari layar atas */
+      width: 100%;
+      height: calc(100dvh + 28px); /* Menambah tinggi bawah agar layar tetap penuh */
+      border: none;
+    }
+
+    /* Penyesuaian khusus layar HP jika spanduk Google sedikit lebih tinggi */
+    @media (max-width: 704px) {
+      .iframe-gas {
+        top: -32px;
+        height: calc(100dvh + 32px);
+      }
+    }
+  </style>
 </head>
 <body>
 
-    <!-- Ganti isi src di bawah ini dengan tautan /exec milik GAS Anda -->
-    <iframe src="https://script.google.com/a/*/macros/s/AKfycbzlzDoEwCoJ2AH8JPtl4I17eG2ewApsBMwGpnPLPvb7ANtYjgTT0NlGqstoZJOPTY8t/exec"></iframe>
+  <div class="pembungkus-gas">
+    <iframe 
+      class="iframe-gas" 
+      src="https://script.google.com/a/*/macros/s/AKfycbzlzDoEwCoJ2AH8JPtl4I17eG2ewApsBMwGpnPLPvb7ANtYjgTT0NlGqstoZJOPTY8t/exec"
+    </iframe>
+  </div>
 
 </body>
 </html>
